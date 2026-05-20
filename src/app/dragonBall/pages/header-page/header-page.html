@@ -1,0 +1,20 @@
+<nav>
+        <div class="header">
+            <div class="logo">
+                <h1><span>Dragon<strong>Ball</strong></span> API </h1>
+            </div>
+            <div class="menu">
+
+                <div class="enlace">
+                    <a [routerLink]="['personajes']"  [routerLinkActive]="'active'">Personajes</a>
+                </div>
+
+                <div class="enlace">
+                    <a [routerLink]="['planetas']"  [routerLinkActive]="'active'">Planetas</a>
+                </div>
+            </div>
+        </div>
+        <div>
+            <router-outlet/>
+        </div>
+</nav>

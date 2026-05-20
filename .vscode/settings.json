@@ -1,0 +1,27 @@
+{
+    "workbench.colorCustomizations": {
+        "activityBar.activeBackground": "#57db52",
+        "activityBar.background": "#57db52",
+        "activityBar.foreground": "#15202b",
+        "activityBar.inactiveForeground": "#15202b99",
+        "activityBarBadge.background": "#6165de",
+        "activityBarBadge.foreground": "#e7e7e7",
+        "commandCenter.border": "#15202b99",
+        "sash.hoverBorder": "#57db52",
+        "statusBar.background": "#31cf2b",
+        "statusBar.foreground": "#15202b",
+        "statusBarItem.hoverBackground": "#27a522",
+        "statusBarItem.remoteBackground": "#31cf2b",
+        "statusBarItem.remoteForeground": "#15202b",
+        "titleBar.activeBackground": "#31cf2b",
+        "titleBar.activeForeground": "#15202b",
+        "titleBar.inactiveBackground": "#31cf2b99",
+        "titleBar.inactiveForeground": "#15202b99"
+    },
+    "angular-schematics.schematicsDefaultOptions": {
+        "angular-*": {
+            "externalTemplate": true,
+            "skipStyle": true
+        }
+    }
+}

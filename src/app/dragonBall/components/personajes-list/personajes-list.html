@@ -1,0 +1,70 @@
+<div class="contenedor">
+
+    <!-- El for es para que se creen las fichas de cada personaje que haya en la API, usando el id de cada personaje para ello, y se muestren sus datos -->
+    @for (personaje of personaje(); track personaje.id ) {
+    <div class="ficha" (click)="abrirVentana(personaje)">
+        <div class="imagen">
+            <img [src]="personaje.image" [alt]="personaje.name">
+        </div>
+
+        <div class="texto">
+            <p> <span>Nombre:</span> {{ personaje.name }} </p>
+            <p> <span>Raza:</span> {{ personaje.race }} </p>
+            <p> <span>Base KI:</span> {{ personaje.ki }} </p>
+            <p> <span>Total KI:</span> {{ personaje.maxKi }}</p>
+            <p> <span>Afiliación:</span> {{ personaje.affiliation }}</p>
+        </div>
+    </div>
+    }
+    <!-- El if sirve para saber si se ha abierto la ventana y los datos que se deben mostrar en esta -->
+    @if (personajeSeleccionado()) {
+    <div class="ventana" (click)="cerrarVentana()">
+        <div class="ventana-contenido" (click)="$event.stopPropagation()">
+            <button class="cerrar" (click)="cerrarVentana()">✕</button>
+
+            <div class="ventana-header">
+                <img [src]="personajeSeleccionado().image" [alt]="personajeSeleccionado().name">
+            </div>
+
+            <div class="ventana-body">
+                <h2>{{ personajeSeleccionado().name }}</h2>
+
+                <div class="info">
+                    <p><strong>Raza:</strong> {{ personajeSeleccionado().race }}</p>
+                    <p><strong>Base KI:</strong> {{ personajeSeleccionado().ki }}</p>
+                    <p><strong>Total KI:</strong> {{ personajeSeleccionado().maxKi }}</p>
+                    <p><strong>Afiliación:</strong> {{ personajeSeleccionado().affiliation }}</p>
+                    <p><strong>Descripción:</strong> {{ personajeSeleccionado().description }}</p>
+
+                    <!-- este if comprueba si el personaje tiene un palneta de origen y te muestra su nombre -->
+                    @if (originPlanet()) {
+                    <div class="seccion-planeta">
+                        <h3>Planeta de Origen</h3>
+                        <p><strong>Nombre:</strong> {{ originPlanet()?.name }}</p>
+                    </div>
+                    }
+
+                    <!-- Este otro if comprueba si el personaje tiene transformaciones y si hay mas de cero, si es el caso muestra el nombre de la transformacion y su imagen -->
+                    @if (transformations() && transformations().length > 0) {
+                    <div class="seccion-transformaciones">
+                        <h3>Transformaciones</h3>
+                        <div class="transformaciones-list">
+                            <!-- El for es para que salgan todas las transformaciones que pueda tener el personaje y poner sus datos -->
+                            @for (trans of transformations(); track trans.id) {
+                            <div class="transformacion-item">
+                                <p><strong>{{ trans.name }}</strong></p>
+                                @if (trans.image) {
+                                <img [src]="trans.image" [alt]="trans.name" class="trans-image">
+                                }
+                            </div>
+                            }
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+
+</div>

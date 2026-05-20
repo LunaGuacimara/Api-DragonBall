@@ -1,0 +1,179 @@
+.contenedor{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.ficha {
+    background: #01080a;
+    color: #e7e5e8;
+    width: 250px;
+    height: 600px;
+    border-radius: 20px;
+    margin: 20px ;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ficha:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px 10px #1c4595;
+}
+
+.imagen img{
+    background: radial-gradient(#1c4595, #e7e5e8, #1c4595);
+    width: 250px;
+    height: 400px;
+}
+
+.texto {
+    color: #e7e5e8
+}
+
+.texto span {
+    color: #1c4595;
+    font-weight: bold;
+}
+
+.ventana {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ventana-contenido {
+    background: radial-gradient(#fbbc42, #e76a24);
+    width: 600px;
+    width: 90%;
+    height: 90%;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: aparecer 0.3s ease;
+    display: flex;
+    flex-direction: row;
+}
+
+.cerrar {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #01080a;
+    transition: color 0.2s ease;
+}
+
+.ventana-header {
+    width: auto;
+    height: 300px;
+    padding: 20px;
+}
+
+.ventana-header img {
+    width: 300px;
+    height: 600px;
+    animation: movimiento 2s linear infinite;
+}
+
+.ventana-body {
+    padding: 30px;
+}
+
+.ventana-body h2 {
+    margin-bottom: 20px;
+    font-size: 35px;
+    color: #1c4595;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info p {
+    margin: 0;
+    font-size: 20px;
+    color: #01080a;
+    line-height: 1.6;
+}
+
+.info strong {
+    color: #1c4595;
+    font-weight: bold;
+}
+
+
+.seccion-planeta h3,
+.seccion-transformaciones h3 {
+    color: #1c4595;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+
+.transformaciones-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.transformacion-item {
+    background: #e7e5e8;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #01080a99;
+}
+
+.transformacion-item p {
+    margin: 8px 0;
+}
+
+.transformacion-item strong {
+    color: #333;
+    font-size: 16px;
+}
+
+.trans-image {
+    width: 250px;
+    height: 400px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+
+@keyframes aparecer {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes movimiento {
+    0% {
+        transform:translateY(-10px)
+    }
+    50% {
+        transform:translateY(10px)
+    }
+    100% {
+        transform:translateY(-10px)
+    }
+}

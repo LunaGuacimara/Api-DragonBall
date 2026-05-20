@@ -1,0 +1,48 @@
+<div class="contenedor">
+    @for (planeta of planeta(); track planeta.id ) {
+    <div class="ficha" (click)="abrirVentana(planeta)">
+        <div class="imagen">
+            <img [src]="planeta.image" [alt]="planeta.name">
+        </div>
+
+        <div class="texto">
+            <p> <span>Nombre:</span> {{ planeta.name }} </p>
+
+            <!-- Este if verifica si el planeta esta o no destruido para mostrar el estado de este -->
+            @if (planeta.isDestroyed == true) {
+            <p> <span>Estado:</span> Destruido</p>
+            }
+            @else {
+            <p> <span>Estado:</span> Activo</p>
+            }
+            <p> <span>Descripción:</span> {{ planeta.description }} </p>
+        </div>
+    </div>
+    }
+
+    @if (planetaSeleccionado()) {
+    <div class="ventana" (click)="cerrarVentana()">
+        <div class="ventana-contenido" (click)="$event.stopPropagation()">
+            <button class="cerrar" (click)="cerrarVentana()">✕</button>
+
+            <div class="ventana-header">
+                <img [src]="planetaSeleccionado().image" [alt]="planetaSeleccionado().name">
+            </div>
+
+            <div class="ventana-body">
+                <h2>{{ planetaSeleccionado().name }}</h2>
+
+                <div class="info">
+                    @if (planetaSeleccionado().isDestroyed == true) {
+                    <p> <span>Estado:</span> Destruido</p>
+                    }
+                    @else {
+                    <p> <span>Estado:</span> Activo</p>
+                    } 
+                    <p><span>Descripción:</span> {{ planetaSeleccionado().description }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+</div>

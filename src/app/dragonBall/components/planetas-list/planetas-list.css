@@ -1,0 +1,141 @@
+.contenedor{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.ficha {
+    background: #01080a;
+    color: #e7e5e8;
+    width: 300px;
+    height: 600px;
+    border-radius: 20px;
+    margin: 20px ;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ficha:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px #01080a;
+}
+
+.imagen img{
+    width: 300px;
+    height: 300px;
+}
+
+.texto {
+    color: #e7e5e8
+}
+
+.texto span {
+    color: #1c4595;
+    font-weight: bold;
+}
+
+
+.ventana {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ventana-contenido {
+    background: radial-gradient(#fbbc42, #e76a24);
+    width: 600px;
+    width: 90%;
+    height: 90%;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: aparecer 0.3s ease;
+    display: flex;
+    flex-direction: row;
+}
+
+.cerrar {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #01080a;
+    transition: color 0.2s ease;
+}
+
+.ventana-header {
+    width: auto;
+    height: 300px;
+    padding: 20px;
+}
+
+.ventana-header img {
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    animation: movimiento 5s linear infinite;
+}
+
+.ventana-body {
+    padding: 30px;
+}
+
+.ventana-body h2 {
+    margin-bottom: 20px;
+    font-size: 35px;
+    color: #1c4595;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info p {
+    margin: 0;
+    font-size: 20px;
+    color: #01080a;
+    line-height: 1.6;
+}
+
+.info span {
+    color: #1c4595;
+    font-weight: bold;
+}
+
+
+@keyframes aparecer {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes movimiento {
+    0% {
+        transform: rotate(-5deg);
+    }
+    50% {
+        transform: rotate(5deg);
+    }
+    100% {
+        transform: rotate(-5deg);
+    }
+}
